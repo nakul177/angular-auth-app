@@ -1,0 +1,67 @@
+<div class="products-container">
+  <div class="products-header">
+    <h1>Products Catalog</h1>
+    <div class="header-actions" *ngIf="!isLoading">
+      <span class="products-count">{{ sortedProducts.length }} Products</span>
+      <button mat-raised-button color="primary" (click)="sortByPrice()">
+        <mat-icon>{{ sortOrder === 'asc' ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+        {{ getSortButtonText() }}
+      </button>
+    </div>
+  </div>
+
+  <div class="products-grid" *ngIf="!isLoading">
+    <mat-card class="product-card" *ngFor="let product of sortedProducts; trackBy: trackByProductId">
+      <div class="product-image-container">
+        <img [src]="product.thumbnail" [alt]="product.title" class="product-image">
+        <div class="product-badge" *ngIf="product.discountPercentage > 0">
+          -{{ product.discountPercentage | number:'1.0-0' }}%
+        </div>
+        <div class="stock-badge" [class.low-stock]="product.stock < 10">
+          {{ product.stock }} left
+        </div>
+      </div>
+
+      <mat-card-content class="product-content">
+        <div class="product-header">
+          <h3 class="product-title">{{ product.title }}</h3>
+          <div class="product-rating">
+            <mat-icon class="star-icon">star</mat-icon>
+            <span>{{ product.rating | number:'1.1-1' }}</span>
+          </div>
+        </div>
+
+        <p class="product-description">{{ product.description }}</p>
+
+        <div class="product-meta">
+          <span class="product-brand">{{ product.brand }}</span>
+          <span class="product-category">{{ product.category }}</span>
+        </div>
+
+        <div class="price-container">
+          <div class="price-main">
+            <span class="current-price">${{ formatPrice(getDiscountedPrice(product)) }}</span>
+            <span class="original-price" *ngIf="product.discountPercentage > 0">
+              ${{ formatPrice(product.price) }}
+            </span>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions class="product-actions">
+        <button mat-raised-button color="primary" class="add-to-cart-btn">
+          <mat-icon>shopping_cart</mat-icon>
+          Add to Cart
+        </button>
+        <button mat-icon-button color="accent" aria-label="Add to favorites">
+          <mat-icon>favorite_border</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div class="loading-container" *ngIf="isLoading">
+    <mat-spinner diameter="60"></mat-spinner>
+    <p>Loading products...</p>
+  </div>
+</div>

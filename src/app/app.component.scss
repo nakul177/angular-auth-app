@@ -1,0 +1,29 @@
+.app-container {
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+.main-content {
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+.main-content.with-navbar {
+  min-height: calc(100vh - 64px);
+}
+
+/* Global Animation Classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

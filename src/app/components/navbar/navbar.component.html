@@ -1,0 +1,54 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="navbar-brand">
+    <mat-icon class="brand-icon">dashboard</mat-icon>
+    <span class="brand-text">Angular App</span>
+  </div>
+
+  <nav class="navbar-nav" *ngIf="currentUser">
+    <a mat-button
+       routerLink="/profile"
+       class="nav-link"
+       [class.active]="isActive('/profile')">
+      <mat-icon>person</mat-icon>
+      <span>Profile</span>
+    </a>
+    <a mat-button
+       routerLink="/users"
+       class="nav-link"
+       [class.active]="isActive('/users')">
+      <mat-icon>people</mat-icon>
+      <span>Users</span>
+    </a>
+    <a mat-button
+       routerLink="/products"
+       class="nav-link"
+       [class.active]="isActive('/products')">
+      <mat-icon>inventory</mat-icon>
+      <span>Products</span>
+    </a>
+  </nav>
+
+  <div class="navbar-user" *ngIf="currentUser">
+    <span class="user-greeting">Hi, {{ currentUser.firstName }}!</span>
+    <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-menu-trigger">
+      <img [src]="currentUser.image"
+           [alt]="currentUser.firstName"
+           class="user-avatar">
+    </button>
+
+    <mat-menu #userMenu="matMenu" class="user-menu">
+      <div class="menu-user-info">
+        <img [src]="currentUser.image" [alt]="currentUser.firstName" class="menu-avatar">
+        <div class="menu-user-details">
+          <div class="menu-user-name">{{ currentUser.firstName }} {{ currentUser.lastName }}</div>
+          <div class="menu-user-email">{{ currentUser.email }}</div>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()" class="logout-item">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>

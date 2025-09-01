@@ -1,0 +1,56 @@
+<div class="login-container">
+  <div class="login-card">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="https://images.rawpixel.com/image_png_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdjEwNDktMjIucG5n.png" alt="Logo" />
+    </div>
+
+    <!-- Title -->
+    <h2 class="title">WELCOME BACK</h2>
+    <p class="subtitle">Please login to your account</p>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="input-group">
+        <mat-icon>person</mat-icon>
+        <input matInput
+               placeholder="Username"
+               formControlName="username"
+               autocomplete="username" />
+      </div>
+      <mat-error *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+        {{ getErrorMessage('username') }}
+      </mat-error>
+
+      <div class="input-group">
+        <mat-icon>lock</mat-icon>
+        <input matInput
+               [type]="hidePassword ? 'password' : 'text'"
+               placeholder="Password"
+               formControlName="password"
+               autocomplete="current-password" />
+        <button mat-icon-button type="button" (click)="togglePasswordVisibility()">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+      <mat-error *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+        {{ getErrorMessage('password') }}
+      </mat-error>
+
+      <div class="options">
+        <mat-checkbox formControlName="rememberMe">Remember Me</mat-checkbox>
+        <a class="forgot" routerLink="/forgot-password">Forgot password?</a>
+      </div>
+
+      <button class="login-btn" type="submit" [disabled]="loginForm.invalid || isLoading">
+        <mat-icon>login</mat-icon>
+        {{ isLoading ? 'Signing in...' : 'LOGIN' }}
+      </button>
+    </form>
+
+    <!-- Sign up -->
+    <p class="signup">
+      Don’t have an account? <a routerLink="/signup">Sign up.</a>
+    </p>
+  </div>
+</div>

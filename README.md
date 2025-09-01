@@ -1,27 +1,53 @@
-# AngularAuthApp
+# Angular Auth App
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.11.
+A modern Angular authentication application built with the latest Angular CLI.
 
-## Development server
+## Prerequisites
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Before you begin, ensure you have the following installed on your machine:
 
-## Code scaffolding
+- [Node.js](https://nodejs.org/) (version 16.x or higher)
+- [npm](https://www.npmjs.com/) (comes with Node.js)
+- Angular CLI (will be installed globally)
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Installation
 
-## Build
+### Install Angular CLI Globally
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+npm install -g @angular/cli
+```
 
-## Running unit tests
+## 🚀 Getting Started
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### 1. Clone the Repository
 
-## Running end-to-end tests
+```bash
+git clone https://github.com/nakul177/angular-auth-app.git
+cd angular-auth-app
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### 2. Install Dependencies
 
-## Further help
+```bash
+npm install
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+### 3. Run the Application
+
+```bash
+npm run start
+```
+
+Navigate to 👉 **http://localhost:4200/** in your browser.
+
+The application will automatically reload if you change any of the source files.
+
+## Available Scripts
+
+In the project directory, you can run:
+
+- `npm start` - Runs the app in development mode
+- `npm run build` - Builds the app for production
+- `npm run test` - Launches the test runner
+- `npm run lint` - Runs the linter to check code quality
